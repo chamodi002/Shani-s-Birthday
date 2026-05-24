@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Aunty!</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Montserrat:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #fcfbf7;
+            --primary-text: #2c2a29;
+            --accent-color: #8c7867;
+            --card-bg: #ffffff;
+            --shadow: rgba(0, 0, 0, 0.06);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--primary-text);
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            letter-spacing: 0.5px;
+        }
+
+        /* Hero Section */
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        .hero-title {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 400;
+            line-height: 1.2;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            opacity: 0;
+            transform: translateY(30px);
+            /* Fixed space typo in animation name */
+            animation: fadeInHeroEntry 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.3s;
+        }
+
+        .hero-subtitle {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            color: var(--accent-color);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInHeroEntry 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.8s;
+        }
+
+        /* Scroll indicator */
+        .scroll-down {
+            position: absolute;
+            bottom: 40px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--accent-color);
+            opacity: 0;
+            animation: fadeInHeroEntry 1.5s ease forwards 1.5s, bounce 2s infinite;
+        }
+
+        /* Main Content Container */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 80px 20px;
+        }
+
+        /* Gallery Layout */
+        .gallery-section {
+            display: flex;
+            flex-direction: column;
+            gap: 120px;
+        }
+
+        .moment-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .moment-row:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        /* Polaroid Aesthetic Frame */
+        .polaroid-frame {
+            background: var(--card-bg);
+            padding: 18px 18px 45px 18px;
+            box-shadow: 0 15px 35px var(--shadow), 0 5px 15px rgba(0,0,0,0.02);
+            border-radius: 2px;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.6s ease;
+            max-width: 450px;
+            width: 100%;
+        }
+
+        .polaroid-frame:hover {
+            transform: scale(1.04) rotate(2deg);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+        }
+
+        .moment-row:nth-child(even) .polaroid-frame:hover {
+            transform: scale(1.04) rotate(-2deg);
+        }
+
+        .polaroid-frame img {
+            width: 100%;
+            height: auto;
+            display: block;
+            filter: grayscale(8%) contrast(102%);
+        }
+
+        /* Wishes Text Style */
+        .wish-text-block {
+            flex: 1;
+            max-width: 500px;
+        }
+
+        .wish-text-block h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--accent-color);
+            letter-spacing: 2px;
+        }
+
+        .wish-text-block p {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            line-height: 1.8;
+            color: #4a4846;
+        }
+
+        /* Big Closing Message */
+        .closing-message {
+            text-align: center;
+            margin-top: 140px;
+            padding: 80px 20px 40px 20px;
+            border-top: 1px solid rgba(140, 120, 103, 0.15);
+        }
+
+        .closing-message h2 {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+
+        .closing-message p {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--accent-color);
+        }
+
+        /* --- Scroll Reveal Animation Rules --- */
+        .reveal-item {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1.6s cubic-bezier(0.16, 1, 0.3, 1), 
+                        transform 1.6s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: transform, opacity;
+        }
+
+        /* Split-reveal delays to make text/images reveal in a staggered sequence */
+        .reveal-item.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Entry Keyframes for Header Elements */
+        @keyframes fadeInHeroEntry {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-12px); }
+            60% { transform: translateY(-6px); }
+        }
+
+        /* Responsive Tweaks */
+        @media (max-width: 768px) {
+            .moment-row, .moment-row:nth-child(even) {
+                flex-direction: column;
+                text-align: center;
+                gap: 35px;
+            }
+            .polaroid-frame {
+                max-width: 100%;
+            }
+            .container {
+                padding: 40px 20px;
+            }
+            .gallery-section {
+                gap: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1 class="hero-title">To A Beautiful<br>Soul</h1>
+        <p class="hero-subtitle">Happy Birthday, Dearest Nandi / Nangi</p>
+        <div class="scroll-down">Scroll down to explore</div>
+    </header>
+
+    <div class="container">
+        <div class="gallery-section">
+            
+            <div class="moment-row reveal-item">
+                <div class="polaroid-frame">
+                    <img src="WhatsApp Image 2026-05-24 at 8.23.25 AM.jpeg" alt="Family Celebration">
+                </div>
+                <div class="wish-text-block">
+                    <h3>Chose to Be Our Family</h3>
+                    <p>"DNA makes people relatives, but love makes them family. You walked into my uncle's life and, in doing so, became a profound blessing to all of us. Thank you for protecting our shared happiness, holding us close during celebrations, and loving us as completely as if you had been here from the very beginning."</p>
+                </div>
+            </div>
+
+            <div class="moment-row reveal-item">
+                <div class="polaroid-frame">
+                    <img src="WhatsApp Image 2026-05-24 at 8.29.47 AM.jpeg" alt="Beautiful Moments">
+                </div>
+                <div class="wish-text-block">
+                    <h3>Your Warmth, Our Sanctuary</h3>
+                    <p>"There is a rare, gentle comfort in your presence that makes everyone around you feel safe and entirely valued. On your special day, my deepest prayer is that life gives back to you all the unconditional grace, peace, and vibrant joy that you so selflessly pour into our hearts every single day."</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="closing-message reveal-item">
+            <h2>Wishing you a lifetime of love and beautiful horizons.</h2>
+            <p>With All My Heart</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const itemsToReveal = document.querySelectorAll('.reveal-item');
+            
+            const animationOptions = {
+                root: null, 
+                threshold: 0.1, // Trigger slightly earlier for a snappier feel on mobile
+                rootMargin: "0px 0px -60px 0px" 
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, animationOptions);
+
+            itemsToReveal.forEach(item => observer.observe(item));
+        });
+    </script>
+
+</body>
+</html>
