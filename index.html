@@ -44,22 +44,21 @@
 
         .hero-title {
             font-family: 'Cinzel', serif;
-            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-size: clamp(2.2rem, 6vw, 4.5rem);
             font-weight: 400;
-            line-height: 1.2;
-            margin-bottom: 15px;
+            line-height: 1.3;
+            margin-bottom: 20px;
             text-transform: uppercase;
             letter-spacing: 4px;
             opacity: 0;
             transform: translateY(30px);
-            /* Fixed space typo in animation name */
             animation: fadeInHeroEntry 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.3s;
         }
 
         .hero-subtitle {
             font-family: 'Playfair Display', serif;
             font-style: italic;
-            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            font-size: clamp(1.1rem, 3vw, 1.8rem);
             color: var(--accent-color);
             opacity: 0;
             transform: translateY(20px);
@@ -70,7 +69,7 @@
         .scroll-down {
             position: absolute;
             bottom: 40px;
-            font-size: 0.8rem;
+            font-size: 0.75rem;
             text-transform: uppercase;
             letter-spacing: 3px;
             color: var(--accent-color);
@@ -82,21 +81,22 @@
         .container {
             max-width: 1100px;
             margin: 0 auto;
-            padding: 80px 20px;
+            padding: 60px 24px;
         }
 
         /* Gallery Layout */
         .gallery-section {
             display: flex;
             flex-direction: column;
-            gap: 120px;
+            gap: 100px;
         }
 
         .moment-row {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 40px;
+            gap: 60px;
+            width: 100%;
         }
 
         .moment-row:nth-child(even) {
@@ -106,28 +106,28 @@
         /* Polaroid Aesthetic Frame */
         .polaroid-frame {
             background: var(--card-bg);
-            padding: 18px 18px 45px 18px;
+            padding: 16px 16px 40px 16px;
             box-shadow: 0 15px 35px var(--shadow), 0 5px 15px rgba(0,0,0,0.02);
             border-radius: 2px;
             transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.6s ease;
-            max-width: 450px;
+            flex: 0 1 450px;
             width: 100%;
         }
 
         .polaroid-frame:hover {
-            transform: scale(1.04) rotate(2deg);
-            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+            transform: scale(1.03) rotate(1.5deg);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.08);
         }
 
         .moment-row:nth-child(even) .polaroid-frame:hover {
-            transform: scale(1.04) rotate(-2deg);
+            transform: scale(1.03) rotate(-1.5deg);
         }
 
         .polaroid-frame img {
             width: 100%;
             height: auto;
             display: block;
-            filter: grayscale(8%) contrast(102%);
+            border: 1px solid rgba(0,0,0,0.03);
         }
 
         /* Wishes Text Style */
@@ -138,15 +138,15 @@
 
         .wish-text-block h3 {
             font-family: 'Cinzel', serif;
-            font-size: 1.5rem;
-            margin-bottom: 20px;
+            font-size: clamp(1.3rem, 2.5vw, 1.6rem);
+            margin-bottom: 16px;
             color: var(--accent-color);
             letter-spacing: 2px;
         }
 
         .wish-text-block p {
             font-family: 'Playfair Display', serif;
-            font-size: 1.25rem;
+            font-size: clamp(1.1rem, 2vw, 1.25rem);
             line-height: 1.8;
             color: #4a4846;
         }
@@ -154,20 +154,21 @@
         /* Big Closing Message */
         .closing-message {
             text-align: center;
-            margin-top: 140px;
-            padding: 80px 20px 40px 20px;
+            margin-top: 100px;
+            padding: 60px 20px 20px 20px;
             border-top: 1px solid rgba(140, 120, 103, 0.15);
         }
 
         .closing-message h2 {
             font-family: 'Playfair Display', serif;
             font-style: italic;
-            font-size: 2.2rem;
+            font-size: clamp(1.6rem, 4vw, 2.2rem);
             margin-bottom: 20px;
+            line-height: 1.4;
         }
 
         .closing-message p {
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             text-transform: uppercase;
             letter-spacing: 3px;
             color: var(--accent-color);
@@ -177,12 +178,11 @@
         .reveal-item {
             opacity: 0;
             transform: translateY(40px);
-            transition: opacity 1.6s cubic-bezier(0.16, 1, 0.3, 1), 
-                        transform 1.6s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: opacity 1.4s cubic-bezier(0.16, 1, 0.3, 1), 
+                        transform 1.4s cubic-bezier(0.16, 1, 0.3, 1);
             will-change: transform, opacity;
         }
 
-        /* Split-reveal delays to make text/images reveal in a staggered sequence */
         .reveal-item.is-visible {
             opacity: 1;
             transform: translateY(0);
@@ -202,25 +202,34 @@
 
         @keyframes bounce {
             0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
-            40% { transform: translateY(-12px); }
-            60% { transform: translateY(-6px); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
         }
 
-        /* Responsive Tweaks */
+        /* Desktop & Laptop Specific Fine-Tuning */
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .moment-row {
+                gap: 40px;
+            }
+        }
+
+        /* Responsive Mobile Tweaks */
         @media (max-width: 768px) {
             .moment-row, .moment-row:nth-child(even) {
                 flex-direction: column;
                 text-align: center;
-                gap: 35px;
+                gap: 30px;
             }
             .polaroid-frame {
-                max-width: 100%;
+                flex: 1 1 auto;
+                max-width: 380px;
+                padding-bottom: 35px;
             }
             .container {
                 padding: 40px 20px;
             }
             .gallery-section {
-                gap: 80px;
+                gap: 70px;
             }
         }
     </style>
@@ -233,34 +242,38 @@
         <div class="scroll-down">Scroll down to explore</div>
     </header>
 
+    <!-- Fixed: Wrapped the content blocks in the container and gallery classes -->
     <div class="container">
         <div class="gallery-section">
             
+            <!-- Row 1 (Reveals on scroll) -->
             <div class="moment-row reveal-item">
                 <div class="polaroid-frame">
                     <img src="WhatsApp Image 2026-05-24 at 8.23.25 AM.jpeg" alt="Family Celebration">
                 </div>
                 <div class="wish-text-block">
-                    <h3>Chose to Be Our Family</h3>
-                    <p>"DNA makes people relatives, but love makes them family. You walked into my uncle's life and, in doing so, became a profound blessing to all of us. Thank you for protecting our shared happiness, holding us close during celebrations, and loving us as completely as if you had been here from the very beginning."</p>
+                    <h3>Happy Birthday</h3>
+                    <p>"Wishing you a day filled with happiness, good health, and many nice moments with family and friends. Hope this new year of your life brings peace, smiles, and lots of beautiful memories."</p>
                 </div>
             </div>
 
+            <!-- Row 2 (Reveals on scroll) -->
             <div class="moment-row reveal-item">
                 <div class="polaroid-frame">
                     <img src="WhatsApp Image 2026-05-24 at 8.29.47 AM.jpeg" alt="Beautiful Moments">
                 </div>
                 <div class="wish-text-block">
-                    <h3>Your Warmth, Our Sanctuary</h3>
-                    <p>"There is a rare, gentle comfort in your presence that makes everyone around you feel safe and entirely valued. On your special day, my deepest prayer is that life gives back to you all the unconditional grace, peace, and vibrant joy that you so selflessly pour into our hearts every single day."</p>
+                    <h3>Best Wishes Always</h3>
+                    <p>"May your birthday bring simple joys, laughter, and a year filled with good experiences. Wishing you success, happiness, and many wonderful days ahead."</p>
                 </div>
             </div>
 
-        </div>
+            <!-- Closing Section -->
+            <div class="closing-message reveal-item">
+                <h2>Wishing you a lifetime of love and beautiful horizons.</h2>
+                <p>With All My Heart</p>
+            </div>
 
-        <div class="closing-message reveal-item">
-            <h2>Wishing you a lifetime of love and beautiful horizons.</h2>
-            <p>With All My Heart</p>
         </div>
     </div>
 
@@ -270,8 +283,8 @@
             
             const animationOptions = {
                 root: null, 
-                threshold: 0.1, // Trigger slightly earlier for a snappier feel on mobile
-                rootMargin: "0px 0px -60px 0px" 
+                threshold: 0.05, // Lowered slightly so elements pop smoothly on small mobile displays
+                rootMargin: "0px 0px -40px 0px" 
             };
 
             const observer = new IntersectionObserver((entries, observer) => {
